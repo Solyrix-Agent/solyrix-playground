@@ -56,13 +56,13 @@ const defaultConfig: AppConfig = {
     theme_color: "cyan",
     chat: true,
     inputs: {
-      camera: true,
-      screen: true,
+      camera: false,
+      screen: false,
       mic: true,
     },
     outputs: {
       audio: true,
-      video: true,
+      video: false,
     },
   },
   show_qr: false,

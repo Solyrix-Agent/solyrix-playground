@@ -21,11 +21,11 @@ const settingsDropdown: SettingValue[] = [
     type: "separator",
     key: "separator_1",
   },
-  {
-    title: "Show video",
-    type: "outputs",
-    key: "video",
-  },
+  // {
+  //   title: "Show video",
+  //   type: "outputs",
+  //   key: "video",
+  // },
   {
     title: "Show audio",
     type: "outputs",
@@ -37,21 +37,21 @@ const settingsDropdown: SettingValue[] = [
     type: "separator",
     key: "separator_2",
   },
-  {
-    title: "Enable camera",
-    type: "inputs",
-    key: "camera",
-  },
+  // {
+  //   title: "Enable camera",
+  //   type: "inputs",
+  //   key: "camera",
+  // },
   {
     title: "Enable mic",
     type: "inputs",
     key: "mic",
   },
-  {
-    title: "Allow screenshare",
-    type: "inputs",
-    key: "screen",
-  },
+  // {
+  //   title: "Allow screenshare",
+  //   type: "inputs",
+  //   key: "screen",
+  // },
 ];
 
 export const SettingsDropdown = () => {

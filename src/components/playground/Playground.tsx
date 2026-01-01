@@ -15,7 +15,7 @@ import {
 import { useConfig } from "@/hooks/useConfig";
 import {
   BarVisualizer,
-  VideoTrack,
+  // VideoTrack,
   useParticipantAttributes,
   SessionProvider,
   StartAudio,
@@ -86,9 +86,9 @@ export default function Playground({
   const agent = useAgent(session);
   const messages = useSessionMessages(session);
 
-  const localScreenTrack = session.room.localParticipant.getTrackPublication(
-    Track.Source.ScreenShare,
-  );
+  // const localScreenTrack = session.room.localParticipant.getTrackPublication(
+  //   Track.Source.ScreenShare,
+  // );
 
   const startSession = useCallback(() => {
     if (session.isConnected) {
@@ -106,9 +106,9 @@ export default function Playground({
 
   useEffect(() => {
     if (connectionState === ConnectionState.Connected) {
-      session.room.localParticipant.setCameraEnabled(
-        config.settings.inputs.camera,
-      );
+      // session.room.localParticipant.setCameraEnabled(
+      //   config.settings.inputs.camera,
+      // );
       session.room.localParticipant.setMicrophoneEnabled(
         config.settings.inputs.mic,
       );
@@ -420,7 +420,7 @@ export default function Playground({
           </div>
         </ConfigurationPanelItem>
 
-        {connectionState === ConnectionState.Connected &&
+        {/* {connectionState === ConnectionState.Connected &&
           config.settings.inputs.screen && (
             <ConfigurationPanelItem
               title="Screen"
@@ -447,7 +447,7 @@ export default function Playground({
                 </div>
               )}
             </ConfigurationPanelItem>
-          )}
+          )} */}
         {connectionState === ConnectionState.Connected && agent.isConnected && (
           <RpcPanel
             config={config}
@@ -458,7 +458,7 @@ export default function Playground({
             handleRpcCall={handleRpcCall}
           />
         )}
-        {config.settings.inputs.camera && (
+        {/* {config.settings.inputs.camera && (
           <ConfigurationPanelItem title="Camera" source={Track.Source.Camera}>
             {session.local.cameraTrack ? (
               <div className="relative">
@@ -469,7 +469,7 @@ export default function Playground({
               </div>
             ) : null}
           </ConfigurationPanelItem>
-        )}
+        )} */}
         {config.settings.inputs.mic && (
           <ConfigurationPanelItem
             title="Microphone"
@@ -510,7 +510,7 @@ export default function Playground({
     session.room.name,
     connectionState,
     session.local.cameraTrack,
-    localScreenTrack,
+    // localScreenTrack,
     session.local.microphoneTrack,
     themeColors,
     setUserSettings,
@@ -523,19 +523,19 @@ export default function Playground({
   ]);
 
   let mobileTabs: PlaygroundTab[] = [];
-  if (config.settings.outputs.video) {
-    mobileTabs.push({
-      title: "Video",
-      content: (
-        <PlaygroundTile
-          className="w-full h-full grow"
-          childrenClassName="justify-center"
-        >
-          {videoTileContent}
-        </PlaygroundTile>
-      ),
-    });
-  }
+  // if (config.settings.outputs.video) {
+  //   mobileTabs.push({
+  //     title: "Video",
+  //     content: (
+  //       <PlaygroundTile
+  //         className="w-full h-full grow"
+  //         childrenClassName="justify-center"
+  //       >
+  //         {videoTileContent}
+  //       </PlaygroundTile>
+  //     ),
+  //   });
+  // }
 
   if (config.settings.outputs.audio) {
     mobileTabs.push({
@@ -608,7 +608,7 @@ export default function Playground({
                 : "flex"
             }`}
           >
-            {config.settings.outputs.video && (
+            {/* {config.settings.outputs.video && (
               <PlaygroundTile
                 title="Agent Video"
                 className="w-full h-full grow"
@@ -616,7 +616,7 @@ export default function Playground({
               >
                 {videoTileContent}
               </PlaygroundTile>
-            )}
+            )} */}
             {config.settings.outputs.audio && (
               <PlaygroundTile
                 title="Agent Audio"
