@@ -15,7 +15,7 @@ import {
 import { useConfig } from "@/hooks/useConfig";
 import {
   BarVisualizer,
-  // VideoTrack,
+  VideoTrack,
   useParticipantAttributes,
   SessionProvider,
   StartAudio,
@@ -96,7 +96,7 @@ export default function Playground({
     }
     session.start();
     setHasConnected(true);
-  }, [session, session.isConnected]);
+  }, [session]);
 
   useEffect(() => {
     if (autoConnect && !hasConnected) {
@@ -509,7 +509,6 @@ export default function Playground({
     session.room.localParticipant,
     session.room.name,
     connectionState,
-    session.local.cameraTrack,
     // localScreenTrack,
     session.local.microphoneTrack,
     themeColors,
