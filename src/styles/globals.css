@@ -2,11 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  background: black;
+/* ===== SOLYRIX MINIMALIST DESIGN SYSTEM ===== */
+:root {
+  /* Brand Colors */
+  --solyrix-blue: #5271FF;
+  --solyrix-navy: #001A8F;
+  --solyrix-cream: #FAF7E8;
+  --solyrix-gold: #D4B483;
+  --solyrix-emerald: #06725B;
+
+  /* LiveKit Theme Variables */
   --lk-va-bar-gap: 4px;
   --lk-va-bar-width: 4px;
   --lk-va-border-radius: 2px;
+  --lk-theme-color: var(--solyrix-blue);
+  --lk-drop-shadow: 0px 0px 18px var(--solyrix-blue);
+}
+
+/* ===== MINIMALIST BACKGROUND ===== */
+body {
+  background: #030712;
+  min-height: 100vh;
 }
 
 #__next {
@@ -14,40 +30,79 @@ body {
   height: 100dvh;
 }
 
+/* ===== SUBTLE PATTERN ===== */
 .repeating-square-background {
-  background-size: 18px 18px;
+  background-size: 60px 60px;
   background-repeat: repeat;
-  background-image: url("data:image/svg+xml,%3Csvg width='18' height='18' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='2' height='2' fill='rgba(255, 255, 255, 0.03)' /%3E%3C/svg%3E");
+  background-image:
+    linear-gradient(rgba(82, 113, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(82, 113, 255, 0.015) 1px, transparent 1px);
 }
 
-.cursor-animation {
-  animation: fadeIn 0.5s ease-in-out alternate-reverse infinite;
+/* ===== MINIMAL GRADIENT ===== */
+.gradient-mesh {
+  background: radial-gradient(ellipse at 50% 0%, rgba(0, 26, 143, 0.15) 0%, transparent 70%);
+}
+
+/* ===== GLASS UTILITIES ===== */
+@layer utilities {
+  .glass {
+    background: rgba(3, 7, 18, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(250, 247, 232, 0.06);
+  }
+
+  .glass-light {
+    background: rgba(250, 247, 232, 0.03);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(250, 247, 232, 0.08);
+  }
+
+  .glass-dark {
+    background: rgba(3, 7, 18, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(250, 247, 232, 0.05);
+  }
+}
+
+/* ===== MINIMAL SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 5px;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 5px;
+  background: rgba(250, 247, 232, 0.1);
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555; /* Even lighter grey thumb on hover */
+  background: rgba(250, 247, 232, 0.2);
 }
 
-::-webkit-scrollbar {
-  width: 10px;
-  border-radius: 5px;
+/* ===== ANIMATIONS ===== */
+.cursor-animation {
+  animation: fadeIn 0.5s ease-in-out alternate-reverse infinite;
 }
 
 @keyframes fadeIn {
   0% {
     opacity: 0;
   }
+
   100% {
     opacity: 1;
   }
+}
+
+/* ===== SELECTION ===== */
+::selection {
+  background: rgba(212, 180, 131, 0.3);
+  color: var(--solyrix-cream);
 }

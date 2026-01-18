@@ -6,19 +6,20 @@ import { useState } from "react";
 import { PlaygroundConnect } from "@/components/PlaygroundConnect";
 import Playground from "@/components/playground/Playground";
 import { PlaygroundToast, ToastType } from "@/components/toast/PlaygroundToast";
-import { ConfigProvider, useConfig } from "@/hooks/useConfig";
 import { ToastProvider, useToast } from "@/components/toast/ToasterProvider";
-import { TokenSourceConfigurable, TokenSource } from "livekit-client";
+import { ConfigProvider, useConfig } from "@/hooks/useConfig";
+import { TokenSource, TokenSourceConfigurable } from "livekit-client";
 
+// Brand-first theme colors with Solyrix primary
 const themeColors = [
+  "solyrix",
+  "emerald",
+  "gold",
   "cyan",
-  "green",
-  "amber",
-  "blue",
   "violet",
   "rose",
-  "pink",
   "teal",
+  "blue",
 ];
 
 const inter = Inter({ subsets: ["latin"] });
@@ -65,7 +66,7 @@ export function HomeInner() {
         <meta property="og:image:height" content="630" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <main className="relative flex flex-col justify-center px-4 items-center h-full w-full bg-black repeating-square-background">
+      <main className="relative flex flex-col justify-center px-4 items-center h-full w-full repeating-square-background gradient-mesh">
         <AnimatePresence>
           {toastMessage && (
             <motion.div

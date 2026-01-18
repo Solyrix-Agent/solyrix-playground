@@ -1,6 +1,6 @@
 import { ReactNode, useState } from "react";
 
-const titleHeight = 32;
+const titleHeight = 36;
 
 type PlaygroundTileProps = {
   title?: string;
@@ -32,11 +32,11 @@ export const PlaygroundTile: React.FC<PlaygroundTileProps> = ({
   const contentPadding = padding ? 4 : 0;
   return (
     <div
-      className={`flex flex-col border rounded-sm border-gray-800 text-gray-500 bg-${backgroundColor} ${className}`}
+      className={`flex flex-col rounded-lg border border-cream-300/8 text-cream-500 ${className}`}
     >
       {title && (
         <div
-          className="flex items-center justify-center text-xs uppercase py-2 border-b border-b-gray-800 tracking-wider"
+          className="flex items-center justify-center text-[10px] uppercase py-2 border-b border-cream-300/8 tracking-[0.15em] text-cream-400/60 font-medium"
           style={{
             height: `${titleHeight}px`,
           }}
@@ -71,10 +71,10 @@ export const PlaygroundTabbedTile: React.FC<PlaygroundTabbedTileProps> = ({
   }
   return (
     <div
-      className={`flex flex-col h-full border rounded-sm border-gray-800 text-gray-500 bg-${backgroundColor} ${className}`}
+      className={`flex flex-col h-full rounded-lg border border-cream-300/8 text-cream-500 ${className}`}
     >
       <div
-        className="flex items-center justify-start text-xs uppercase border-b border-b-gray-800 tracking-wider"
+        className="flex items-center justify-start text-[10px] uppercase border-b border-cream-300/8 tracking-[0.15em]"
         style={{
           height: `${titleHeight}px`,
         }}
@@ -82,10 +82,10 @@ export const PlaygroundTabbedTile: React.FC<PlaygroundTabbedTileProps> = ({
         {tabs.map((tab, index) => (
           <button
             key={index}
-            className={`px-4 py-2 rounded-sm hover:bg-gray-800 hover:text-gray-300 border-r border-r-gray-800 ${
+            className={`px-4 py-2 transition-colors duration-200 border-r border-cream-300/8 font-medium ${
               index === activeTab
-                ? `bg-gray-900 text-gray-300`
-                : `bg-transparent text-gray-500`
+                ? `text-gold-300 border-b border-b-gold-300`
+                : `text-cream-600 hover:text-cream-400`
             }`}
             onClick={() => setActiveTab(index)}
           >

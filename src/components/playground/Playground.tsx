@@ -3,41 +3,40 @@
 import { LoadingSVG } from "@/components/button/LoadingSVG";
 import { ChatTile } from "@/components/chat/ChatTile";
 import { ColorPicker } from "@/components/colorPicker/ColorPicker";
+import { AttributesInspector } from "@/components/config/AttributesInspector";
 import { AudioInputTile } from "@/components/config/AudioInputTile";
 import { ConfigurationPanelItem } from "@/components/config/ConfigurationPanelItem";
-import { NameValueRow } from "@/components/config/NameValueRow";
+import { EditableNameValueRow, NameValueRow } from "@/components/config/NameValueRow";
 import { PlaygroundHeader } from "@/components/playground/PlaygroundHeader";
 import {
-  PlaygroundTab,
-  PlaygroundTabbedTile,
-  PlaygroundTile,
+    PlaygroundTab,
+    PlaygroundTabbedTile,
+    PlaygroundTile,
 } from "@/components/playground/PlaygroundTile";
 import { useConfig } from "@/hooks/useConfig";
+import { PartialMessage } from "@bufbuild/protobuf";
 import {
-  BarVisualizer,
-  VideoTrack,
-  useParticipantAttributes,
-  SessionProvider,
-  StartAudio,
-  RoomAudioRenderer,
-  useSession,
-  useAgent,
-  useSessionMessages,
+    BarVisualizer,
+    RoomAudioRenderer,
+    SessionProvider,
+    StartAudio,
+    VideoTrack,
+    useAgent,
+    useParticipantAttributes,
+    useSession,
+    useSessionMessages,
 } from "@livekit/components-react";
 import {
-  ConnectionState,
-  TokenSourceConfigurable,
-  TokenSourceFetchOptions,
-  Track,
+    ConnectionState,
+    TokenSourceConfigurable,
+    TokenSourceFetchOptions,
+    Track,
 } from "livekit-client";
-import { PartialMessage } from "@bufbuild/protobuf";
+import { RoomAgentDispatch } from "livekit-server-sdk";
 import { QRCodeSVG } from "qrcode.react";
 import { ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import tailwindTheme from "../../lib/tailwindTheme.preval";
-import { EditableNameValueRow } from "@/components/config/NameValueRow";
-import { AttributesInspector } from "@/components/config/AttributesInspector";
 import { RpcPanel } from "./RpcPanel";
-import { RoomAgentDispatch } from "livekit-server-sdk";
 
 export interface PlaygroundMeta {
   name: string;
@@ -119,15 +118,15 @@ export default function Playground({
     const videoFitClassName = `object-${config.video_fit || "contain"}`;
 
     const disconnectedContent = (
-      <div className="flex items-center justify-center text-gray-700 text-center w-full h-full">
+      <div className="flex items-center justify-center text-cream-500/60 text-center w-full h-full text-sm">
         No agent video track. Connect to get started.
       </div>
     );
 
     const loadingContent = (
-      <div className="flex flex-col items-center justify-center gap-2 text-gray-700 text-center h-full w-full">
+      <div className="flex flex-col items-center justify-center gap-3 text-cream-500/60 text-center h-full w-full">
         <LoadingSVG />
-        Waiting for agent video track…
+        <span className="text-xs">Waiting for agent video track…</span>
       </div>
     );
 
@@ -148,7 +147,7 @@ export default function Playground({
     }
 
     return (
-      <div className="flex flex-col w-full grow text-gray-950 bg-black rounded-sm border border-gray-800 relative">
+      <div className="flex flex-col w-full grow rounded-lg border border-cream-300/8 relative">
         {content}
       </div>
     );
@@ -168,15 +167,15 @@ export default function Playground({
 
   const audioTileContent = useMemo(() => {
     const disconnectedContent = (
-      <div className="flex flex-col items-center justify-center gap-2 text-gray-700 text-center w-full">
+      <div className="flex flex-col items-center justify-center gap-3 text-cream-500/60 text-center w-full text-sm">
         No agent audio track. Connect to get started.
       </div>
     );
 
     const waitingContent = (
-      <div className="flex flex-col items-center gap-2 text-gray-700 text-center w-full">
+      <div className="flex flex-col items-center gap-3 text-cream-500/60 text-center w-full">
         <LoadingSVG />
-        Waiting for agent audio track…
+        <span className="text-xs">Waiting for agent audio track…</span>
       </div>
     );
 

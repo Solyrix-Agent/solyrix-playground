@@ -14,20 +14,20 @@ export const ChatMessage = ({
   hideName,
 }: ChatMessageProps) => {
   return (
-    <div className={`flex flex-col gap-1 ${hideName ? "pt-0" : "pt-6"}`}>
+    <div className={`flex flex-col gap-1.5 ${hideName ? "pt-1" : "pt-5"}`}>
       {!hideName && (
         <div
           className={`text-${
-            isSelf ? "gray-700" : accentColor + "-800 text-ts-" + accentColor
-          } uppercase text-xs`}
+            isSelf ? "cream-600" : accentColor + "-400"
+          } uppercase text-xs font-medium tracking-wide`}
         >
           {name}
         </div>
       )}
       <div
         className={`pr-4 text-${
-          isSelf ? "gray-300" : accentColor + "-500"
-        } text-sm ${
+          isSelf ? "cream-300" : accentColor + "-300"
+        } text-sm leading-relaxed ${
           isSelf ? "" : "drop-shadow-" + accentColor
         } whitespace-pre-line`}
       >
@@ -36,3 +36,4 @@ export const ChatMessage = ({
     </div>
   );
 };
+

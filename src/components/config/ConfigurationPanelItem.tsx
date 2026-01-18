@@ -1,8 +1,8 @@
-import { ReactNode, useState } from "react";
 import { PlaygroundDeviceSelector } from "@/components/playground/PlaygroundDeviceSelector";
-import { TrackToggle } from "@livekit/components-react";
 import type { ToggleSource } from "@livekit/components-core";
+import { TrackToggle } from "@livekit/components-react";
 import { Track } from "livekit-client";
+import { ReactNode, useState } from "react";
 
 type ConfigurationPanelItemProps = {
   title: string;
@@ -22,14 +22,14 @@ export const ConfigurationPanelItem: React.FC<ConfigurationPanelItemProps> = ({
   const [isCollapsed, setIsCollapsed] = useState(defaultCollapsed);
 
   return (
-    <div className="w-full text-gray-300 py-4 border-b border-b-gray-800 relative">
-      <div className="flex flex-row justify-between items-center px-4 text-xs uppercase tracking-wider">
-        <h3>{title}</h3>
+    <div className="w-full text-cream-300 py-4 border-b border-cream-300/8 relative">
+      <div className="flex flex-row justify-between items-center px-4 text-[10px] uppercase tracking-[0.15em] font-medium">
+        <h3 className="text-cream-400/70">{title}</h3>
         <div className="flex items-center gap-2">
           {source && (
             <span className="flex flex-row gap-2">
               <TrackToggle
-                className="px-2 py-1 bg-gray-900 text-gray-300 border border-gray-800 rounded-sm hover:bg-gray-800"
+                className="px-2.5 py-1 text-cream-400 border border-cream-300/15 rounded-md hover:bg-cream-300/5 transition-colors text-xs"
                 source={source}
               />
               {source === Track.Source.Camera && (
@@ -43,10 +43,10 @@ export const ConfigurationPanelItem: React.FC<ConfigurationPanelItemProps> = ({
           {collapsible && (
             <button
               onClick={() => setIsCollapsed(!isCollapsed)}
-              className="text-gray-400 hover:text-gray-300 transition-colors"
+              className="text-cream-500 hover:text-cream-300 transition-colors p-1"
             >
               <svg
-                className={`w-4 h-4 transform transition-transform ${!isCollapsed ? "rotate-180" : ""}`}
+                className={`w-3 h-3 transform transition-transform duration-200 ${!isCollapsed ? "rotate-180" : ""}`}
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -63,7 +63,7 @@ export const ConfigurationPanelItem: React.FC<ConfigurationPanelItemProps> = ({
         </div>
       </div>
       {!isCollapsed && (
-        <div className="px-4 py-2 text-xs text-gray-500 leading-normal">
+        <div className="px-4 py-2 text-xs text-cream-500/80 leading-relaxed">
           {children}
         </div>
       )}

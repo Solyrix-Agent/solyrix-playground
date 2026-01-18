@@ -9,19 +9,19 @@ export type ToastProps = {
 
 export const PlaygroundToast = () => {
   const { toastMessage, setToastMessage } = useToast();
-  const color =
-    toastMessage?.type === "error"
-      ? "red"
-      : toastMessage?.type === "success"
-        ? "green"
-        : "amber";
+  const colors = {
+    error: { bg: "red", text: "red", border: "red" },
+    success: { bg: "emerald", text: "emerald", border: "emerald" },
+    info: { bg: "solyrix", text: "solyrix", border: "solyrix" },
+  };
+  const color = colors[toastMessage?.type || "info"];
 
   return (
     <div
-      className={`absolute text-sm break-words px-4 pr-12 py-2 bg-${color}-950 rounded-sm border border-${color}-800 text-${color}-400 top-4 left-4 right-4`}
+      className={`absolute text-sm break-words px-5 pr-12 py-3 glass rounded-xl border border-${color.border}-500/30 text-${color.text}-300 top-4 left-4 right-4 shadow-lg backdrop-blur-xl`}
     >
       <button
-        className={`absolute right-2 border border-transparent rounded-md px-2 hover:bg-${color}-900 hover:text-${color}-300`}
+        className={`absolute right-3 top-1/2 -translate-y-1/2 border border-transparent rounded-lg p-1.5 hover:bg-${color.bg}-500/20 hover:text-${color.text}-200 transition-all duration-300`}
         onClick={() => {
           setToastMessage(null);
         }}
@@ -45,3 +45,4 @@ export const PlaygroundToast = () => {
     </div>
   );
 };
+

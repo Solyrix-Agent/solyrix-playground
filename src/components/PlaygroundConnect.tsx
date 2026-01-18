@@ -1,16 +1,16 @@
+import { PlaygroundConnectProps } from "@/lib/types";
+import { TokenSource, TokenSourceConfigurable } from "livekit-client";
+import { useState } from "react";
 import { CLOUD_ENABLED, CloudConnect } from "../cloud/CloudConnect";
 import { Button } from "./button/Button";
-import { useState } from "react";
-import { TokenSource, TokenSourceConfigurable } from "livekit-client";
-import { PlaygroundConnectProps } from "@/lib/types";
 
 const ConnectTab = ({ active, onClick, children }: any) => {
-  let className = "px-2 py-1 text-sm";
+  let className = "px-4 py-2 text-sm font-medium transition-all duration-300 relative";
 
   if (active) {
-    className += " border-b border-cyan-500 text-cyan-500";
+    className += " text-solyrix-400 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-gradient-to-r after:from-solyrix-500 after:to-solyrix-400";
   } else {
-    className += " text-gray-500 border-b border-transparent";
+    className += " text-cream-600 hover:text-cream-400";
   }
 
   return (
@@ -53,17 +53,18 @@ const TokenConnect = ({
   };
 
   return (
-    <div className="flex left-0 top-0 w-full h-full bg-black/80 items-center justify-center text-center">
-      <div className="flex flex-col gap-4 p-8 bg-gray-950 w-full text-white border-t border-gray-900">
-        <Button
-          accentColor={accentColor}
-          className="w-full"
-          onClick={handleConnect}
-          disabled={loading}
-        >
-          {loading ? 'Generating Token...' : 'Connect'}
-        </Button>
+    <div className="flex flex-col gap-6 p-8">
+      <div className="text-center space-y-2">
+        <p className="text-cream-500 text-sm">Ready to connect to your agent</p>
       </div>
+      <Button
+        accentColor={accentColor}
+        className="w-full"
+        onClick={handleConnect}
+        disabled={loading}
+      >
+        {loading ? 'Generating Token...' : 'Start Session'}
+      </Button>
     </div>
   );
 };
@@ -74,36 +75,44 @@ export const PlaygroundConnect = ({
 }: PlaygroundConnectProps) => {
   const [showCloud, setShowCloud] = useState(true);
   return (
-    <div className="flex left-0 top-0 w-full h-full bg-black/80 items-center justify-center text-center gap-2">
+    <div className="flex left-0 top-0 w-full h-full items-center justify-center text-center gap-2 gradient-mesh">
       <div className="min-h-[540px]">
-        <div className="flex flex-col bg-gray-950 w-full max-w-[480px] rounded-lg text-white border border-gray-900">
-          <div className="flex flex-col gap-2">
-            <div className="px-10 space-y-2 py-6">
-              <h1 className="text-2xl">Connect to Solyrix playground</h1>
-              <p className="text-sm text-gray-500">Solyrix Playground</p>
-            </div>
-            {CLOUD_ENABLED && (
-              <div className="flex justify-center pt-2 gap-4 border-b border-t border-gray-900">
-                <ConnectTab
-                  active={showCloud}
-                  onClick={() => {
-                    setShowCloud(true);
-                  }}
-                >
-                  LiveKit Cloud
-                </ConnectTab>
-                <ConnectTab
-                  active={!showCloud}
-                  onClick={() => {
-                    setShowCloud(false);
-                  }}
-                >
-                  Manual
-                </ConnectTab>
-              </div>
-            )}
+        <div className="flex flex-col glass w-full max-w-[480px] rounded-2xl text-white overflow-hidden shadow-premium">
+          {/* Header with gradient accent */}
+          <div className="relative px-10 py-8 space-y-3 border-b border-solyrix-500/20">
+            <div className="absolute inset-0 bg-gradient-to-br from-solyrix-500/10 to-transparent pointer-events-none" />
+            <h1 className="text-2xl font-bold text-cream-200 relative">
+              Connect to Solyrix
+            </h1>
+            <p className="text-sm text-cream-500/80 relative">
+              Premium AI Voice Playground
+            </p>
           </div>
-          <div className="flex flex-col bg-gray-900/30 flex-grow">
+          
+          {/* Tabs */}
+          {CLOUD_ENABLED && (
+            <div className="flex justify-center pt-2 gap-2 border-b border-solyrix-500/10 bg-navy-950/30">
+              <ConnectTab
+                active={showCloud}
+                onClick={() => {
+                  setShowCloud(true);
+                }}
+              >
+                LiveKit Cloud
+              </ConnectTab>
+              <ConnectTab
+                active={!showCloud}
+                onClick={() => {
+                  setShowCloud(false);
+                }}
+              >
+                Manual
+              </ConnectTab>
+            </div>
+          )}
+          
+          {/* Content */}
+          <div className="flex flex-col bg-navy-950/20 flex-grow">
             {showCloud && CLOUD_ENABLED ? (
               <CloudConnect
                 accentColor={accentColor}
