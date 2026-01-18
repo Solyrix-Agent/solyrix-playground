@@ -5,22 +5,22 @@ import { useState } from "react";
 
 import { PlaygroundConnect } from "@/components/PlaygroundConnect";
 import Playground from "@/components/playground/Playground";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { PlaygroundToast, ToastType } from "@/components/toast/PlaygroundToast";
 import { ToastProvider, useToast } from "@/components/toast/ToasterProvider";
 import { ConfigProvider, useConfig } from "@/hooks/useConfig";
 import { ThemeProvider } from "@/hooks/useTheme";
 import { TokenSource, TokenSourceConfigurable } from "livekit-client";
 
-// Brand-first theme colors with Solyrix primary
+// Elevenlabs-inspired theme colors with violet/purple primary
 const themeColors = [
-  "solyrix",
-  "emerald",
-  "gold",
-  "cyan",
+  "primary",
   "violet",
+  "purple",
+  "cyan",
+  "emerald",
   "rose",
-  "teal",
-  "blue",
+  "amber",
 ];
 
 const inter = Inter({ subsets: ["latin"] });
@@ -53,23 +53,27 @@ export function HomeInner() {
   return (
     <>
       <Head>
-        <title>{config.title}</title>
-        <meta name="description" content={config.description} />
+        <title>Solyrix Playground</title>
         <meta
           name="viewport"
           content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
         />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black" />
         <meta
           property="og:image"
-          content="https://livekit.io/images/og/agents-playground.png"
+          content="/meta.png"
         />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
+        <meta property="og:image:width" content="1400" />
+        <meta property="og:image:height" content="800" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <main className="relative flex flex-col justify-center px-4 items-center h-full w-full repeating-square-background gradient-mesh">
+      <main className="relative flex flex-col justify-center px-4 items-center h-full w-full bg-theme-primary overflow-hidden">
+        {/* Aceternity Grid Background - Only on connection screen */}
+        {!tokenSource && (
+          <>
+            <div className="absolute inset-0 w-full h-full bg-grid-small pointer-events-none"></div>
+            <div className="absolute inset-0 w-full h-full bg-theme-primary [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)] pointer-events-none"></div>
+          </>
+        )}
         <AnimatePresence>
           {toastMessage && (
             <motion.div
@@ -99,6 +103,7 @@ export function HomeInner() {
             }}
           />
         )}
+        <ThemeToggle />
       </main>
     </>
   );

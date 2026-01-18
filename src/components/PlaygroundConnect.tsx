@@ -8,7 +8,7 @@ const ConnectTab = ({ active, onClick, children }: any) => {
   let className = "px-4 py-2 text-sm font-medium transition-all duration-300 relative";
 
   if (active) {
-    className += " text-solyrix-400 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-solyrix-500";
+    className += " text-primary-400 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary-500";
   } else {
     className += " text-theme-muted hover:text-theme-secondary";
   }
@@ -75,52 +75,47 @@ export const PlaygroundConnect = ({
 }: PlaygroundConnectProps) => {
   const [showCloud, setShowCloud] = useState(true);
   return (
-    <div className="flex left-0 top-0 w-full h-full items-center justify-center text-center gap-2">
-      <div className="min-h-[540px]">
-        <div className="flex flex-col glass w-full max-w-[480px] rounded-2xl overflow-hidden shadow-lg">
-          {/* Header with Logo */}
-          <div className="relative px-10 py-8 space-y-4 border-b border-theme">
-            <div className="absolute inset-0 bg-gradient-to-br from-solyrix-500/10 to-transparent pointer-events-none" />
-            
-            {/* Logo */}
-            <div className="flex justify-center relative">
-              <img src="/Logo.png" alt="Solyrix" className="h-16 w-auto" />
-            </div>
-            
-            <div className="space-y-2 relative">
-              <h1 className="text-2xl font-bold text-theme-primary">
-                Connect to Solyrix
-              </h1>
-              <p className="text-sm text-theme-muted">
-                Premium AI Voice Playground
-              </p>
+    <div className="fixed inset-0 flex items-center justify-center px-4">
+      <div className="w-full max-w-[520px]">
+        <div className="overflow-hidden rounded-2xl border border-theme-secondary bg-theme-panel">
+
+          {/* Header */}
+          <div className="px-8 py-7 border-b border-theme-secondary">
+            <div className="flex flex-col items-center justify-center gap-4 text-center">
+              <div className="space-y-1">
+                <h1 className="text-2xl font-semibold tracking-tight text-theme-primary">
+                  Solyrix Playground
+                </h1>
+                <p className="text-sm text-theme-muted">
+                  Test and connect your agents securely.
+                </p>
+              </div>
             </div>
           </div>
-          
+
           {/* Tabs */}
           {CLOUD_ENABLED && (
-            <div className="flex justify-center pt-2 gap-2 border-b border-theme bg-theme-panel">
-              <ConnectTab
-                active={showCloud}
-                onClick={() => {
-                  setShowCloud(true);
-                }}
-              >
-                LiveKit Cloud
-              </ConnectTab>
-              <ConnectTab
-                active={!showCloud}
-                onClick={() => {
-                  setShowCloud(false);
-                }}
-              >
-                Manual
-              </ConnectTab>
+            <div className="px-6 pt-3 pb-2 border-b border-theme-secondary bg-gradient-to-b from-primary-500/5 to-transparent">
+              <div className="flex gap-2 justify-center">
+                <ConnectTab
+                  active={showCloud}
+                  onClick={() => setShowCloud(true)}
+                >
+                  LiveKit Cloud
+                </ConnectTab>
+
+                <ConnectTab
+                  active={!showCloud}
+                  onClick={() => setShowCloud(false)}
+                >
+                  Manual
+                </ConnectTab>
+              </div>
             </div>
           )}
-          
-          {/* Content */}
-          <div className="flex flex-col bg-theme-panel flex-grow">
+
+          {/* Body */}
+          <div className="p-6 sm:p-7">
             {showCloud && CLOUD_ENABLED ? (
               <CloudConnect
                 accentColor={accentColor}
@@ -134,6 +129,11 @@ export const PlaygroundConnect = ({
             )}
           </div>
         </div>
+
+        {/* Footer note (optional, adds professionalism) */}
+        <p className="mt-4 text-center text-xs text-theme-muted">
+          By connecting, you agree to Solyrix usage policy.
+        </p>
       </div>
     </div>
   );

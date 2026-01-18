@@ -17,17 +17,15 @@ export const ChatMessage = ({
     <div className={`flex flex-col gap-1.5 ${hideName ? "pt-1" : "pt-5"}`}>
       {!hideName && (
         <div
-          className={`text-${
-            isSelf ? "navy-400" : accentColor + "-600"
-          } uppercase text-xs font-medium tracking-wide`}
+          className={`text-${isSelf ? "gray-400" : accentColor + "-400"
+            } uppercase text-xs font-semibold tracking-wide`}
         >
           {name}
         </div>
       )}
       <div
-        className={`pr-4 text-${
-          isSelf ? "navy-600" : accentColor + "-700"
-        } text-sm leading-relaxed whitespace-pre-line`}
+        className={`pr-4 text-${isSelf ? "gray-300" : "theme-secondary"
+          } text-sm leading-relaxed whitespace-pre-line`}
       >
         {message}
       </div>

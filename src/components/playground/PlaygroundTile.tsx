@@ -32,11 +32,11 @@ export const PlaygroundTile: React.FC<PlaygroundTileProps> = ({
   const contentPadding = padding ? 4 : 0;
   return (
     <div
-      className={`flex flex-col rounded-lg border border-theme bg-theme-panel text-theme-primary ${className}`}
+      className={`flex flex-col rounded-xl bg-theme-secondary/30 backdrop-blur-sm border border-theme-secondary text-theme-primary ${className}`}
     >
       {title && (
         <div
-          className="flex items-center justify-center text-[10px] uppercase py-2 border-b border-theme tracking-[0.15em] text-theme-muted font-medium"
+          className="flex items-center justify-center text-[10px] uppercase py-2 border-b border-theme-secondary tracking-[0.15em] text-theme-muted font-medium bg-theme-tertiary/30"
           style={{
             height: `${titleHeight}px`,
           }}
@@ -71,10 +71,10 @@ export const PlaygroundTabbedTile: React.FC<PlaygroundTabbedTileProps> = ({
   }
   return (
     <div
-      className={`flex flex-col h-full rounded-lg border border-theme bg-theme-panel text-theme-primary ${className}`}
+      className={`flex flex-col h-full rounded-xl bg-theme-secondary/30 backdrop-blur-sm border border-theme-secondary text-theme-primary ${className}`}
     >
       <div
-        className="flex items-center justify-start text-[10px] uppercase border-b border-theme tracking-[0.15em]"
+        className="flex items-center justify-start text-[10px] uppercase border-b border-theme-secondary tracking-[0.15em] bg-theme-tertiary/30"
         style={{
           height: `${titleHeight}px`,
         }}
@@ -82,11 +82,10 @@ export const PlaygroundTabbedTile: React.FC<PlaygroundTabbedTileProps> = ({
         {tabs.map((tab, index) => (
           <button
             key={index}
-            className={`px-4 py-2 transition-colors duration-200 border-r border-theme font-medium ${
-              index === activeTab
-                ? `text-solyrix-600 border-b-2 border-b-solyrix-500`
-                : `text-theme-muted hover:text-theme-primary`
-            }`}
+            className={`px-4 py-2 transition-all duration-200 border-r border-theme-secondary font-medium ${index === activeTab
+              ? `text-primary-400 border-b-2 border-b-primary-500`
+              : `text-theme-muted hover:text-theme-primary`
+              }`}
             onClick={() => setActiveTab(index)}
           >
             {tab.title}

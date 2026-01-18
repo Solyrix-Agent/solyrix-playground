@@ -22,14 +22,14 @@ export const ConfigurationPanelItem: React.FC<ConfigurationPanelItemProps> = ({
   const [isCollapsed, setIsCollapsed] = useState(defaultCollapsed);
 
   return (
-    <div className="w-full text-theme-primary py-4 border-b border-theme relative">
-      <div className="flex flex-row justify-between items-center px-4 text-[10px] uppercase tracking-[0.15em] font-medium">
-        <h3 className="text-theme-secondary">{title}</h3>
+    <div className="w-full text-theme-primary py-4 border-b border-theme-secondary relative">
+      <div className="flex flex-row justify-between items-center px-4 text-[10px] uppercase tracking-[0.15em] font-semibold">
+        <h3 className="text-theme-muted">{title}</h3>
         <div className="flex items-center gap-2">
           {source && (
             <span className="flex flex-row gap-2">
               <TrackToggle
-                className="px-2.5 py-1 text-theme-secondary border border-theme rounded-md hover:opacity-70 transition-colors text-xs"
+                className="px-2.5 py-1 text-theme-secondary border border-theme-secondary rounded-lg hover:border-primary-500 transition-all text-xs"
                 source={source}
               />
               {source === Track.Source.Camera && (

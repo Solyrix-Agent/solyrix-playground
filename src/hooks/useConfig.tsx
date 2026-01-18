@@ -21,8 +21,6 @@ import React, {
 } from "react";
 
 export type AppConfig = {
-  title: string;
-  description: string;
   github_link?: string;
   video_fit?: "cover" | "contain";
   settings: UserSettings;
@@ -48,8 +46,6 @@ export type UserSettings = {
 
 // Fallback if NEXT_PUBLIC_APP_CONFIG is not set
 const defaultConfig: AppConfig = {
-  title: "Solyrix Playground",
-  description: "A virtual workbench for testing multimodal AI agents.",
   video_fit: "contain",
   settings: {
     editable: true,

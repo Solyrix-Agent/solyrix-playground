@@ -27,51 +27,12 @@ export const PlaygroundHeader = ({
   const { config } = useConfig();
   return (
     <div
-      className="flex gap-4 py-4 px-4 justify-between items-center shrink-0 border-b border-theme"
+      className="hidden"
       style={{
-        height: height + "px",
+        height: "0px",
       }}
     >
-      <div className="flex items-center gap-4 basis-2/3">
-        <div className="flex lg:basis-1/3">
-          <a href="https://solyrix.in" className="hover:opacity-80 transition-opacity">
-            <img src="/Logo.png" alt="Solyrix" className="h-20 w-auto" />
-          </a>
-        </div>
-        <div className="lg:basis-2/3 lg:text-center text-xs lg:text-sm font-medium text-theme-primary tracking-wide">
-          {title}
-        </div>
-      </div>
-      <div className="flex basis-1/3 justify-end items-center gap-3">
-        {githubLink && (
-          <a
-            href={githubLink}
-            target="_blank"
-            className="text-theme-muted hover:text-theme-primary transition-colors"
-          >
-            <GithubSVG />
-          </a>
-        )}
-        {config.settings.editable && <SettingsDropdown />}
-        <Button
-          accentColor={
-            connectionState === ConnectionState.Connected ? "red" : "gold"
-          }
-          variant={connectionState === ConnectionState.Connected ? "outline" : "primary"}
-          disabled={connectionState === ConnectionState.Connecting}
-          onClick={() => {
-            onConnectClicked();
-          }}
-        >
-          {connectionState === ConnectionState.Connecting ? (
-            <LoadingSVG />
-          ) : connectionState === ConnectionState.Connected ? (
-            "Disconnect"
-          ) : (
-            "Connect"
-          )}
-        </Button>
-      </div>
+      {/* Header content moved to settings panel */}
     </div>
   );
 };

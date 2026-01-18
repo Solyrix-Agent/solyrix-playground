@@ -58,16 +58,14 @@ export const ChatMessageInput = ({
 
   return (
     <div
-      className="flex flex-col gap-2 border-t border-navy-200/15 pt-3"
+      className="flex flex-col gap-2 border-t border-theme-secondary pt-3"
       style={{ height: height }}
     >
       <div className="flex flex-row gap-2 items-center relative">
         <div
-          className={`w-1.5 h-4 rounded-sm bg-${inputHasFocus ? "solyrix" : "navy"}-${
-            inputHasFocus ? 500 : 300
-          } absolute left-3 ${
-            !isTyping && inputHasFocus ? "cursor-animation" : ""
-          } transition-colors duration-200`}
+          className={`w-1.5 h-4 rounded-sm bg-${inputHasFocus ? "primary" : "gray"}-${inputHasFocus ? 500 : 400
+            } absolute left-3 ${!isTyping && inputHasFocus ? "cursor-animation" : ""
+            } transition-colors duration-200`}
           style={{
             transform:
               "translateX(" +
@@ -79,7 +77,7 @@ export const ChatMessageInput = ({
         ></div>
         <input
           ref={inputRef}
-          className="w-full text-xs caret-transparent bg-white/50 text-navy-700 p-2.5 pr-6 rounded-md border border-navy-200/20 transition-colors duration-200 focus:outline-none focus:border-solyrix-400 focus:bg-white placeholder:text-navy-400/50"
+          className="w-full text-xs caret-transparent glass-light text-theme-primary p-2.5 pr-6 rounded-lg transition-all duration-200 focus:outline-none focus:border-primary-500 placeholder:text-theme-muted"
           style={{
             paddingLeft: message.length > 0 ? "12px" : "24px",
             caretShape: "block",
@@ -103,16 +101,15 @@ export const ChatMessageInput = ({
         ></input>
         <span
           ref={hiddenInputRef}
-          className="absolute top-0 left-0 text-xs pl-3 text-solyrix-500 pointer-events-none opacity-0"
+          className="absolute top-0 left-0 text-xs pl-3 text-primary-500 pointer-events-none opacity-0"
         >
           {message.replaceAll(" ", "\u00a0")}
         </span>
         <button
           disabled={message.length === 0 || !onSend}
           onClick={handleSend}
-          className={`text-[10px] font-medium uppercase tracking-wide text-solyrix-600 hover:text-solyrix-700 px-3 py-2 rounded-md transition-colors duration-200 ${
-            message.length > 0 ? "opacity-100" : "opacity-30"
-          } pointer-events-${message.length > 0 ? "auto" : "none"}`}
+          className={`text-[10px] font-semibold uppercase tracking-wide text-primary-400 hover:text-primary-300 px-3 py-2 rounded-lg transition-all duration-200 ${message.length > 0 ? "opacity-100" : "opacity-30"
+            } pointer-events-${message.length > 0 ? "auto" : "none"}`}
         >
           Send
         </button>

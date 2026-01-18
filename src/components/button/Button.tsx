@@ -9,24 +9,24 @@ type ButtonProps = {
 } & ButtonHTMLAttributes<HTMLButtonElement>;
 
 export const Button: React.FC<ButtonProps> = ({
-  accentColor = "solyrix",
+  accentColor = "primary",
   children,
   className,
   disabled,
   variant = "primary",
   ...allProps
 }) => {
-  const baseStyles = "flex flex-row items-center justify-center text-xs font-medium px-4 py-2 rounded-md transition-all duration-200 active:scale-[0.98]";
-  
+  const baseStyles = "flex flex-row items-center justify-center text-xs font-semibold px-5 py-2.5 rounded-lg transition-all duration-200 active:scale-[0.97]";
+
   const variants = {
-    primary: `bg-${accentColor}-500 text-white hover:bg-${accentColor}-600 shadow-sm`,
-    secondary: `bg-navy-100/50 text-navy-600 border border-navy-200/50 hover:bg-navy-100`,
-    outline: `bg-transparent text-${accentColor}-600 border border-${accentColor}-300 hover:bg-${accentColor}-50`,
+    primary: `bg-${accentColor}-500 text-white hover:bg-${accentColor}-600`,
+    secondary: `glass-light text-theme-primary border-theme-secondary hover:border-theme-accent`,
+    outline: `bg-transparent text-${accentColor}-400 hover:bg-${accentColor}-500/10`,
   };
 
   return (
     <button
-      className={`${baseStyles} ${variants[variant]} ${disabled ? "opacity-50 pointer-events-none" : ""} ${className}`}
+      className={`${baseStyles} ${variants[variant]} ${disabled ? "opacity-40 pointer-events-none cursor-not-allowed" : "cursor-pointer"} ${className}`}
       disabled={disabled}
       {...allProps}
     >

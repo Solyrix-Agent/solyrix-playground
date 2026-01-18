@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/button/Button";
 import { LoadingSVG } from "@/components/button/LoadingSVG";
 import { ChatTile } from "@/components/chat/ChatTile";
 import { ColorPicker } from "@/components/colorPicker/ColorPicker";
@@ -9,28 +10,28 @@ import { ConfigurationPanelItem } from "@/components/config/ConfigurationPanelIt
 import { EditableNameValueRow, NameValueRow } from "@/components/config/NameValueRow";
 import { PlaygroundHeader } from "@/components/playground/PlaygroundHeader";
 import {
-    PlaygroundTab,
-    PlaygroundTabbedTile,
-    PlaygroundTile,
+  PlaygroundTab,
+  PlaygroundTabbedTile,
+  PlaygroundTile,
 } from "@/components/playground/PlaygroundTile";
 import { useConfig } from "@/hooks/useConfig";
 import { PartialMessage } from "@bufbuild/protobuf";
 import {
-    BarVisualizer,
-    RoomAudioRenderer,
-    SessionProvider,
-    StartAudio,
-    VideoTrack,
-    useAgent,
-    useParticipantAttributes,
-    useSession,
-    useSessionMessages,
+  BarVisualizer,
+  RoomAudioRenderer,
+  SessionProvider,
+  StartAudio,
+  VideoTrack,
+  useAgent,
+  useParticipantAttributes,
+  useSession,
+  useSessionMessages,
 } from "@livekit/components-react";
 import {
-    ConnectionState,
-    TokenSourceConfigurable,
-    TokenSourceFetchOptions,
-    Track,
+  ConnectionState,
+  TokenSourceConfigurable,
+  TokenSourceFetchOptions,
+  Track,
 } from "livekit-client";
 import { RoomAgentDispatch } from "livekit-server-sdk";
 import { QRCodeSVG } from "qrcode.react";
@@ -51,7 +52,7 @@ export interface PlaygroundProps {
   autoConnect?: boolean;
 }
 
-const headerHeight = 56;
+const headerHeight = 0;
 
 export default function Playground({
   logo,
@@ -250,174 +251,41 @@ export default function Playground({
   const settingsTileContent = useMemo(() => {
     return (
       <div className="flex flex-col h-full w-full items-start overflow-y-auto">
-        {config.description && (
-          <ConfigurationPanelItem title="Description">
-            {config.description}
-          </ConfigurationPanelItem>
-        )}
+        {/* Controls Section - Google Meet style */}
+        <div className="w-full px-4 py-4 space-y-3">
+          {/* Connect/Disconnect Button */}
+          <Button
+            accentColor={
+              connectionState === ConnectionState.Connected ? "rose" : "primary"
+            }
+            variant={connectionState === ConnectionState.Connected ? "outline" : "primary"}
+            disabled={connectionState === ConnectionState.Connecting}
+            onClick={() => {
+              if (connectionState === ConnectionState.Disconnected) {
+                startSession();
+              } else if (connectionState === ConnectionState.Connected) {
+                session.end();
+              }
+            }}
+            className="w-full"
+          >
+            {connectionState === ConnectionState.Connecting ? (
+              <LoadingSVG />
+            ) : connectionState === ConnectionState.Connected ? (
+              "End Call"
+            ) : (
+              "Join Call"
+            )}
+          </Button>
+        </div>
 
-        <ConfigurationPanelItem title="Room">
-          <div className="flex flex-col gap-2">
-            <NameValueRow
-              name="Room name"
-              value={
-                connectionState === ConnectionState.Connected
-                  ? session.room.name
-                  : ""
-              }
-              valueColor={`${config.settings.theme_color}-500`}
-            />
-            <NameValueRow
-              name="Status"
-              value={
-                connectionState === ConnectionState.Connecting ? (
-                  <LoadingSVG diameter={16} strokeWidth={2} />
-                ) : (
-                  connectionState.charAt(0).toUpperCase() +
-                  connectionState.slice(1)
-                )
-              }
-              valueColor={
-                connectionState === ConnectionState.Connected
-                  ? `${config.settings.theme_color}-500`
-                  : "gray-500"
-              }
-            />
-          </div>
-        </ConfigurationPanelItem>
+        {/* Divider */}
+        <div className="w-full border-t border-theme-secondary" />
 
-        <ConfigurationPanelItem title="Agent">
-          <div className="flex flex-col gap-2">
-            <EditableNameValueRow
-              name="Agent name"
-              value={tokenFetchOptions?.agentName ?? ""}
-              valueColor={`${config.settings.theme_color}-500`}
-              onValueChange={(value) => {
-                setTokenFetchOptions({
-                  ...tokenFetchOptions,
-                  agentName: value,
-                });
-              }}
-              placeholder="None"
-              editable={connectionState !== ConnectionState.Connected}
-            />
-            <NameValueRow
-              name="Identity"
-              value={
-                agent.internal.agentParticipant ? (
-                  agent.internal.agentParticipant.identity
-                ) : connectionState === ConnectionState.Connected ? (
-                  <LoadingSVG diameter={12} strokeWidth={2} />
-                ) : (
-                  "No agent connected"
-                )
-              }
-              valueColor={
-                agent.isConnected
-                  ? `${config.settings.theme_color}-500`
-                  : "gray-500"
-              }
-            />
-            {connectionState === ConnectionState.Connected &&
-              agent.internal.agentParticipant && (
-                <AttributesInspector
-                  attributes={Object.entries(
-                    agentAttributes.attributes || {},
-                  ).map(([key, value]) => ({
-                    id: key,
-                    key,
-                    value: String(value),
-                  }))}
-                  onAttributesChange={() => {}}
-                  themeColor={config.settings.theme_color}
-                  disabled={true}
-                />
-              )}
-            <p className="text-xs text-gray-500 text-right">
-              Set an agent name to use{" "}
-              <a
-                href="https://docs.livekit.io/agents/server/agent-dispatch/#explicit"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-500 hover:text-gray-300 underline"
-              >
-                explicit dispatch
-              </a>
-              .
-            </p>
-          </div>
-        </ConfigurationPanelItem>
+        {/* Room, Agent, and User info sections removed */}
 
-        <ConfigurationPanelItem title="User">
-          <div className="flex flex-col gap-2">
-            <EditableNameValueRow
-              name="Name"
-              value={
-                connectionState === ConnectionState.Connected
-                  ? session.room.localParticipant.name || ""
-                  : (tokenFetchOptions?.participantName ?? "")
-              }
-              valueColor={`${config.settings.theme_color}-500`}
-              onValueChange={(value) => {
-                setTokenFetchOptions({
-                  ...tokenFetchOptions,
-                  participantName: value,
-                });
-              }}
-              placeholder="Auto"
-              editable={connectionState !== ConnectionState.Connected}
-            />
-            <EditableNameValueRow
-              name="Identity"
-              value={
-                connectionState === ConnectionState.Connected
-                  ? session.room.localParticipant.identity
-                  : (tokenFetchOptions?.participantIdentity ?? "")
-              }
-              valueColor={`${config.settings.theme_color}-500`}
-              onValueChange={(value) => {
-                setTokenFetchOptions({
-                  ...tokenFetchOptions,
-                  participantIdentity: value,
-                });
-              }}
-              placeholder="Auto"
-              editable={connectionState !== ConnectionState.Connected}
-            />
-            <AttributesInspector
-              attributes={Object.entries(
-                tokenFetchOptions?.participantAttributes || {},
-              ).map(([key, value]) => ({
-                id: key,
-                key,
-                value: value,
-              }))}
-              onAttributesChange={(newAttributes) => {
-                const newAttributesMap = newAttributes.reduce(
-                  (acc, attr) => {
-                    acc[attr.key] = attr.value;
-                    return acc;
-                  },
-                  {} as Record<string, string>,
-                );
-                setTokenFetchOptions({
-                  ...tokenFetchOptions,
-                  participantAttributes: newAttributesMap,
-                });
-              }}
-              metadata={tokenFetchOptions?.participantMetadata}
-              onMetadataChange={(metadata) => {
-                setTokenFetchOptions({
-                  ...tokenFetchOptions,
-                  participantMetadata: metadata,
-                });
-              }}
-              themeColor={config.settings.theme_color}
-              disabled={false}
-              connectionState={connectionState}
-            />
-          </div>
-        </ConfigurationPanelItem>
+
+
 
         {/* {connectionState === ConnectionState.Connected &&
           config.settings.inputs.screen && (
@@ -447,7 +315,8 @@ export default function Playground({
               )}
             </ConfigurationPanelItem>
           )} */}
-        {connectionState === ConnectionState.Connected && agent.isConnected && (
+        {/* RPC Panel removed for cleaner UI */}
+        {/* {connectionState === ConnectionState.Connected && agent.isConnected && (
           <RpcPanel
             config={config}
             rpcMethod={rpcMethod}
@@ -456,7 +325,7 @@ export default function Playground({
             setRpcPayload={setRpcPayload}
             handleRpcCall={handleRpcCall}
           />
-        )}
+        )} */}
         {/* {config.settings.inputs.camera && (
           <ConfigurationPanelItem title="Camera" source={Track.Source.Camera}>
             {session.local.cameraTrack ? (
@@ -479,19 +348,6 @@ export default function Playground({
             ) : null}
           </ConfigurationPanelItem>
         )}
-        <div className="w-full">
-          <ConfigurationPanelItem title="Color">
-            <ColorPicker
-              colors={themeColors}
-              selectedColor={config.settings.theme_color}
-              onSelect={(color) => {
-                const userSettings = { ...config.settings };
-                userSettings.theme_color = color;
-                setUserSettings(userSettings);
-              }}
-            />
-          </ConfigurationPanelItem>
-        </div>
         {config.show_qr && (
           <div className="w-full">
             <ConfigurationPanelItem title="QR Code">
@@ -518,6 +374,8 @@ export default function Playground({
     handleRpcCall,
     tokenFetchOptions,
     setTokenFetchOptions,
+    session,
+    startSession,
   ]);
 
   let mobileTabs: PlaygroundTab[] = [];
@@ -574,7 +432,6 @@ export default function Playground({
     <SessionProvider session={session}>
       <div className="flex flex-col h-full w-full">
         <PlaygroundHeader
-          title={config.title}
           logo={logo}
           githubLink={config.github_link}
           height={headerHeight}
@@ -600,11 +457,10 @@ export default function Playground({
             />
           </div>
           <div
-            className={`flex-col grow basis-1/2 gap-4 h-full hidden lg:${
-              !config.settings.outputs.audio && !config.settings.outputs.video
-                ? "hidden"
-                : "flex"
-            }`}
+            className={`flex-col grow basis-1/2 gap-4 h-full hidden lg:${!config.settings.outputs.audio && !config.settings.outputs.video
+              ? "hidden"
+              : "flex"
+              }`}
           >
             {/* {config.settings.outputs.video && (
               <PlaygroundTile
