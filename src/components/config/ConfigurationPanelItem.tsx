@@ -22,14 +22,14 @@ export const ConfigurationPanelItem: React.FC<ConfigurationPanelItemProps> = ({
   const [isCollapsed, setIsCollapsed] = useState(defaultCollapsed);
 
   return (
-    <div className="w-full text-cream-300 py-4 border-b border-cream-300/8 relative">
+    <div className="w-full text-theme-primary py-4 border-b border-theme relative">
       <div className="flex flex-row justify-between items-center px-4 text-[10px] uppercase tracking-[0.15em] font-medium">
-        <h3 className="text-cream-400/70">{title}</h3>
+        <h3 className="text-theme-secondary">{title}</h3>
         <div className="flex items-center gap-2">
           {source && (
             <span className="flex flex-row gap-2">
               <TrackToggle
-                className="px-2.5 py-1 text-cream-400 border border-cream-300/15 rounded-md hover:bg-cream-300/5 transition-colors text-xs"
+                className="px-2.5 py-1 text-theme-secondary border border-theme rounded-md hover:opacity-70 transition-colors text-xs"
                 source={source}
               />
               {source === Track.Source.Camera && (
@@ -43,7 +43,7 @@ export const ConfigurationPanelItem: React.FC<ConfigurationPanelItemProps> = ({
           {collapsible && (
             <button
               onClick={() => setIsCollapsed(!isCollapsed)}
-              className="text-cream-500 hover:text-cream-300 transition-colors p-1"
+              className="text-theme-muted hover:text-theme-primary transition-colors p-1"
             >
               <svg
                 className={`w-3 h-3 transform transition-transform duration-200 ${!isCollapsed ? "rotate-180" : ""}`}
@@ -63,7 +63,7 @@ export const ConfigurationPanelItem: React.FC<ConfigurationPanelItemProps> = ({
         </div>
       </div>
       {!isCollapsed && (
-        <div className="px-4 py-2 text-xs text-cream-500/80 leading-relaxed">
+        <div className="px-4 py-2 text-xs text-theme-muted leading-relaxed">
           {children}
         </div>
       )}

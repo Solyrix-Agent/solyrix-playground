@@ -18,10 +18,10 @@ export const PlaygroundToast = () => {
 
   return (
     <div
-      className={`absolute text-sm break-words px-5 pr-12 py-3 glass rounded-xl border border-${color.border}-500/30 text-${color.text}-300 top-4 left-4 right-4 shadow-lg backdrop-blur-xl`}
+      className={`absolute text-sm break-words px-5 pr-12 py-3 bg-white/90 backdrop-blur-lg rounded-xl border border-${color.border}-300 text-${color.text}-700 top-4 left-4 right-4 shadow-lg`}
     >
       <button
-        className={`absolute right-3 top-1/2 -translate-y-1/2 border border-transparent rounded-lg p-1.5 hover:bg-${color.bg}-500/20 hover:text-${color.text}-200 transition-all duration-300`}
+        className={`absolute right-3 top-1/2 -translate-y-1/2 border border-transparent rounded-lg p-1.5 hover:bg-${color.bg}-100 hover:text-${color.text}-800 transition-all duration-300`}
         onClick={() => {
           setToastMessage(null);
         }}
@@ -45,4 +45,5 @@ export const PlaygroundToast = () => {
     </div>
   );
 };
+
 

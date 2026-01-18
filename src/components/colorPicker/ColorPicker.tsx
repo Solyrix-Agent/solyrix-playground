@@ -27,11 +27,11 @@ export const ColorPicker = ({
     >
       {colors.map((color) => {
         const isSelected = color === selectedColor;
-        const saturation = !isHovering && !isSelected ? "saturate-[0.4]" : "";
+        const saturation = !isHovering && !isSelected ? "saturate-75" : "";
         const borderColor = isSelected
-          ? `ring-1 ring-cream-300/40`
+          ? `ring-2 ring-navy-400`
           : "ring-1 ring-transparent";
-        const opacity = isSelected ? `opacity-100` : "opacity-50";
+        const opacity = isSelected ? `opacity-100` : "opacity-60";
         return (
           <div
             key={color}
@@ -40,12 +40,13 @@ export const ColorPicker = ({
               onSelect(color);
             }}
           >
-            <div className={`w-5 h-5 bg-${color}-400 rounded-sm`}></div>
+            <div className={`w-5 h-5 bg-${color}-500 rounded-sm shadow-sm`}></div>
           </div>
         );
       })}
     </div>
   );
 };
+
 
 

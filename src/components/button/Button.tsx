@@ -9,7 +9,7 @@ type ButtonProps = {
 } & ButtonHTMLAttributes<HTMLButtonElement>;
 
 export const Button: React.FC<ButtonProps> = ({
-  accentColor = "gold",
+  accentColor = "solyrix",
   children,
   className,
   disabled,
@@ -19,9 +19,9 @@ export const Button: React.FC<ButtonProps> = ({
   const baseStyles = "flex flex-row items-center justify-center text-xs font-medium px-4 py-2 rounded-md transition-all duration-200 active:scale-[0.98]";
   
   const variants = {
-    primary: `bg-${accentColor}-300 text-gray-900 hover:bg-${accentColor}-200`,
-    secondary: `bg-cream-300/10 text-cream-300 border border-cream-300/20 hover:bg-cream-300/15`,
-    outline: `bg-transparent text-${accentColor}-400 border border-${accentColor}-400/50 hover:bg-${accentColor}-400/10`,
+    primary: `bg-${accentColor}-500 text-white hover:bg-${accentColor}-600 shadow-sm`,
+    secondary: `bg-navy-100/50 text-navy-600 border border-navy-200/50 hover:bg-navy-100`,
+    outline: `bg-transparent text-${accentColor}-600 border border-${accentColor}-300 hover:bg-${accentColor}-50`,
   };
 
   return (
@@ -34,4 +34,5 @@ export const Button: React.FC<ButtonProps> = ({
     </button>
   );
 };
+
 

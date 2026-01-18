@@ -118,13 +118,13 @@ export default function Playground({
     const videoFitClassName = `object-${config.video_fit || "contain"}`;
 
     const disconnectedContent = (
-      <div className="flex items-center justify-center text-cream-500/60 text-center w-full h-full text-sm">
+      <div className="flex items-center justify-center text-theme-muted text-center w-full h-full text-sm">
         No agent video track. Connect to get started.
       </div>
     );
 
     const loadingContent = (
-      <div className="flex flex-col items-center justify-center gap-3 text-cream-500/60 text-center h-full w-full">
+      <div className="flex flex-col items-center justify-center gap-3 text-theme-muted text-center h-full w-full">
         <LoadingSVG />
         <span className="text-xs">Waiting for agent video track…</span>
       </div>
@@ -147,7 +147,7 @@ export default function Playground({
     }
 
     return (
-      <div className="flex flex-col w-full grow rounded-lg border border-cream-300/8 relative">
+      <div className="flex flex-col w-full grow rounded-lg border border-theme bg-theme-panel relative">
         {content}
       </div>
     );
@@ -167,13 +167,13 @@ export default function Playground({
 
   const audioTileContent = useMemo(() => {
     const disconnectedContent = (
-      <div className="flex flex-col items-center justify-center gap-3 text-cream-500/60 text-center w-full text-sm">
+      <div className="flex flex-col items-center justify-center gap-3 text-theme-muted text-center w-full text-sm">
         No agent audio track. Connect to get started.
       </div>
     );
 
     const waitingContent = (
-      <div className="flex flex-col items-center gap-3 text-cream-500/60 text-center w-full">
+      <div className="flex flex-col items-center gap-3 text-theme-muted text-center w-full">
         <LoadingSVG />
         <span className="text-xs">Waiting for agent audio track…</span>
       </div>

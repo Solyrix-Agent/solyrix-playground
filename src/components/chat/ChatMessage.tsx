@@ -18,7 +18,7 @@ export const ChatMessage = ({
       {!hideName && (
         <div
           className={`text-${
-            isSelf ? "cream-600" : accentColor + "-400"
+            isSelf ? "navy-400" : accentColor + "-600"
           } uppercase text-xs font-medium tracking-wide`}
         >
           {name}
@@ -26,14 +26,13 @@ export const ChatMessage = ({
       )}
       <div
         className={`pr-4 text-${
-          isSelf ? "cream-300" : accentColor + "-300"
-        } text-sm leading-relaxed ${
-          isSelf ? "" : "drop-shadow-" + accentColor
-        } whitespace-pre-line`}
+          isSelf ? "navy-600" : accentColor + "-700"
+        } text-sm leading-relaxed whitespace-pre-line`}
       >
         {message}
       </div>
     </div>
   );
 };
+
 

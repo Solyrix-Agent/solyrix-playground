@@ -8,6 +8,7 @@ import Playground from "@/components/playground/Playground";
 import { PlaygroundToast, ToastType } from "@/components/toast/PlaygroundToast";
 import { ToastProvider, useToast } from "@/components/toast/ToasterProvider";
 import { ConfigProvider, useConfig } from "@/hooks/useConfig";
+import { ThemeProvider } from "@/hooks/useTheme";
 import { TokenSource, TokenSourceConfigurable } from "livekit-client";
 
 // Brand-first theme colors with Solyrix primary
@@ -26,11 +27,13 @@ const inter = Inter({ subsets: ["latin"] });
 
 export default function Home() {
   return (
-    <ToastProvider>
-      <ConfigProvider>
-        <HomeInner />
-      </ConfigProvider>
-    </ToastProvider>
+    <ThemeProvider>
+      <ToastProvider>
+        <ConfigProvider>
+          <HomeInner />
+        </ConfigProvider>
+      </ToastProvider>
+    </ThemeProvider>
   );
 }
 

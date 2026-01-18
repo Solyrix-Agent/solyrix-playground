@@ -27,18 +27,18 @@ export const PlaygroundHeader = ({
   const { config } = useConfig();
   return (
     <div
-      className="flex gap-4 py-4 px-2 justify-between items-center shrink-0 border-b border-cream-300/10"
+      className="flex gap-4 py-4 px-4 justify-between items-center shrink-0 border-b border-theme"
       style={{
         height: height + "px",
       }}
     >
       <div className="flex items-center gap-4 basis-2/3">
         <div className="flex lg:basis-1/3">
-          <a href="https://solyrix.in" className="hover:opacity-90 transition-opacity">
+          <a href="https://solyrix.in" className="hover:opacity-80 transition-opacity">
             <img src="/Logo.png" alt="Solyrix" className="h-20 w-auto" />
           </a>
         </div>
-        <div className="lg:basis-2/3 lg:text-center text-xs lg:text-sm font-medium text-cream-300 tracking-wide">
+        <div className="lg:basis-2/3 lg:text-center text-xs lg:text-sm font-medium text-theme-primary tracking-wide">
           {title}
         </div>
       </div>
@@ -47,7 +47,7 @@ export const PlaygroundHeader = ({
           <a
             href={githubLink}
             target="_blank"
-            className="text-cream-500 hover:text-cream-300 transition-colors"
+            className="text-theme-muted hover:text-theme-primary transition-colors"
           >
             <GithubSVG />
           </a>

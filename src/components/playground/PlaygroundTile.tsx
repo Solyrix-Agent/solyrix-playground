@@ -32,11 +32,11 @@ export const PlaygroundTile: React.FC<PlaygroundTileProps> = ({
   const contentPadding = padding ? 4 : 0;
   return (
     <div
-      className={`flex flex-col rounded-lg border border-cream-300/8 text-cream-500 ${className}`}
+      className={`flex flex-col rounded-lg border border-theme bg-theme-panel text-theme-primary ${className}`}
     >
       {title && (
         <div
-          className="flex items-center justify-center text-[10px] uppercase py-2 border-b border-cream-300/8 tracking-[0.15em] text-cream-400/60 font-medium"
+          className="flex items-center justify-center text-[10px] uppercase py-2 border-b border-theme tracking-[0.15em] text-theme-muted font-medium"
           style={{
             height: `${titleHeight}px`,
           }}
@@ -71,10 +71,10 @@ export const PlaygroundTabbedTile: React.FC<PlaygroundTabbedTileProps> = ({
   }
   return (
     <div
-      className={`flex flex-col h-full rounded-lg border border-cream-300/8 text-cream-500 ${className}`}
+      className={`flex flex-col h-full rounded-lg border border-theme bg-theme-panel text-theme-primary ${className}`}
     >
       <div
-        className="flex items-center justify-start text-[10px] uppercase border-b border-cream-300/8 tracking-[0.15em]"
+        className="flex items-center justify-start text-[10px] uppercase border-b border-theme tracking-[0.15em]"
         style={{
           height: `${titleHeight}px`,
         }}
@@ -82,10 +82,10 @@ export const PlaygroundTabbedTile: React.FC<PlaygroundTabbedTileProps> = ({
         {tabs.map((tab, index) => (
           <button
             key={index}
-            className={`px-4 py-2 transition-colors duration-200 border-r border-cream-300/8 font-medium ${
+            className={`px-4 py-2 transition-colors duration-200 border-r border-theme font-medium ${
               index === activeTab
-                ? `text-gold-300 border-b border-b-gold-300`
-                : `text-cream-600 hover:text-cream-400`
+                ? `text-solyrix-600 border-b-2 border-b-solyrix-500`
+                : `text-theme-muted hover:text-theme-primary`
             }`}
             onClick={() => setActiveTab(index)}
           >
