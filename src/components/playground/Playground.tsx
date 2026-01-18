@@ -155,10 +155,12 @@ export default function Playground({
   }, [agent.cameraTrack, config, connectionState]);
 
   useEffect(() => {
+    // Force usage of primary color if theme is set to 'cyan' (legacy default)
+    const effectiveTheme = config.settings.theme_color === "cyan" ? "primary" : config.settings.theme_color;
     document.body.style.setProperty(
       "--lk-theme-color",
       // @ts-ignore
-      tailwindTheme.colors[config.settings.theme_color]["500"],
+      tailwindTheme.colors[effectiveTheme]["500"],
     );
     document.body.style.setProperty(
       "--lk-drop-shadow",
